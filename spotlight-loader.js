@@ -443,12 +443,20 @@
 
   start();
 })();
+
 (function() {
-  if (!document.getElementById('abyss-theme-css')) {
-    var link = document.createElement('link');
-    link.id = 'abyss-theme-css';
-    link.rel = 'stylesheet';
-    link.href = 'ui/abyss.css';
-    document.head.appendChild(link);
+  function ensureAbyssLast() {
+    var link = document.getElementById('abyss-theme-css');
+    if (!link) {
+      link = document.createElement('link');
+      link.id = 'abyss-theme-css';
+      link.rel = 'stylesheet';
+      link.href = 'ui/abyss.css';
+      document.head.appendChild(link);
+    } else if (document.head.lastElementChild !== link) {
+      document.head.appendChild(link);
+    }
   }
+  ensureAbyssLast();
+  new MutationObserver(ensureAbyssLast).observe(document.head, { childList: true });
 })();
