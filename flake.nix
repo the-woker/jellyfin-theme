@@ -23,6 +23,7 @@
         cp ${./spotlight.html} $out/share/jellyfin-web/ui/spotlight.html
         cp ${./spotlight.css} $out/share/jellyfin-web/ui/spotlight.css
         cp ${./spotlight-loader.js} $out/share/jellyfin-web/ui/spotlight-loader.js
+        chmod u+w $out/share/jellyfin-web/ui/spotlight-loader.js
 
         # Pre-seed Dark theme & Backdrops in localStorage for fresh/ephemeral sessions (like Mullvad Browser)
         cat >> $out/share/jellyfin-web/ui/spotlight-loader.js << 'EOF'
