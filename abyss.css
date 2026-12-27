@@ -665,8 +665,8 @@ html[data-theme="dark"] .MuiDrawer-paper {
     bottom: 24px;
     padding: 24px 0;
     max-height: stretch;
-    min-width: fit-content;
-    width: 280px; max-width: 85vw;
+    min-width: 0;
+    width: 240px; max-width: 85vw;
 }
 
 html[data-theme="dark"] .MuiDrawer-paper .MuiDivider-root {
