@@ -1,5 +1,5 @@
 {
-  description = "Abyss theme & Spotlight banner for Jellyfin Web";
+  description = "Declarative Abyss theme & Spotlight banner for Jellyfin Web";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -18,9 +18,28 @@
           (oldAttrs.installPhase or "")
           + ''
             mkdir -p $out/share/jellyfin-web/ui
+            cp ${./abyss.css} $out/share/jellyfin-web/ui/abyss.css
+            cp ${./abyss-lite.css} $out/share/jellyfin-web/ui/abyss-lite.css
             cp ${./spotlight.html} $out/share/jellyfin-web/ui/spotlight.html
             cp ${./spotlight.css} $out/share/jellyfin-web/ui/spotlight.css
             cp ${./spotlight-loader.js} $out/share/jellyfin-web/ui/spotlight-loader.js
+
+            # Pre-seed Dark theme & Backdrops in localStorage for fresh/ephemeral sessions (like Mullvad Browser)
+            chmod +w $out/share/jellyfin-web/ui/spotlight-loader.js
+            cat >> $out/share/jellyfin-web/ui/spotlight-loader.js << 'EOF'
+
+            (function() {
+              try {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                for (var i = 0; i < localStorage.length; i++) {
+                  var k = localStorage.key(i);
+                  if (k && k.endsWith('-appTheme')) localStorage.setItem(k, 'dark');
+                  if (k && k.endsWith('-dashboardTheme')) localStorage.setItem(k, 'dark');
+                  if (k && k.endsWith('-enableBackdrops')) localStorage.setItem(k, 'true');
+                }
+              } catch (e) {}
+            })();
+            EOF
 
             substituteInPlace $out/share/jellyfin-web/index.html \
               --replace-fail '</body>' '<script src="ui/spotlight-loader.js" data-abyss-spotlight></script></body>'
