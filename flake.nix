@@ -15,7 +15,7 @@
     overlays.default = final: prev: {
       jellyfin-web = prev.runCommand "jellyfin-web-abyss" {} ''
         mkdir -p $out/share/jellyfin-web/ui
-        cp -rs ${prev.jellyfin-web}/share/jellyfin-web/* $out/share/jellyfin-web/
+        cp -r ${prev.jellyfin-web}/share/jellyfin-web/* $out/share/jellyfin-web/
         chmod -R u+w $out/share/jellyfin-web
 
         cp ${./abyss.css} $out/share/jellyfin-web/ui/abyss.css
@@ -29,15 +29,15 @@
         cat >> $out/share/jellyfin-web/ui/spotlight-loader.js << 'EOF'
 
         (function() {
-          try {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            for (var i = 0; i < localStorage.length; i++) {
-              var k = localStorage.key(i);
-              if (k && k.endsWith('-appTheme')) localStorage.setItem(k, 'dark');
-              if (k && k.endsWith('-dashboardTheme')) localStorage.setItem(k, 'dark');
-              if (k && k.endsWith('-enableBackdrops')) localStorage.setItem(k, 'true');
-            }
-          } catch (e) {}
+        try {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.endsWith('-appTheme')) localStorage.setItem(k, 'dark');
+        if (k && k.endsWith('-dashboardTheme')) localStorage.setItem(k, 'dark');
+        if (k && k.endsWith('-enableBackdrops')) localStorage.setItem(k, 'true');
+        }
+        } catch (e) {}
         })();
         EOF
 
@@ -47,7 +47,7 @@
         chmod u+w $out/share/jellyfin-web/index.html
 
         substituteInPlace $out/share/jellyfin-web/index.html \
-          --replace-fail '</body>' '<script src="ui/spotlight-loader.js" data-abyss-spotlight></script></body>'
+        --replace-fail '</body>' '<script src="ui/spotlight-loader.js" data-abyss-spotlight></script></body>'
       '';
     };
 
