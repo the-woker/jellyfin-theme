@@ -443,3 +443,12 @@
 
   start();
 })();
+(function() {
+  if (!document.getElementById('abyss-theme-css')) {
+    var link = document.createElement('link');
+    link.id = 'abyss-theme-css';
+    link.rel = 'stylesheet';
+    link.href = 'ui/abyss.css';
+    document.head.appendChild(link);
+  }
+})();

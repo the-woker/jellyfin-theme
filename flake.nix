@@ -24,7 +24,6 @@
             cp ${./spotlight-loader.js} $out/share/jellyfin-web/ui/spotlight-loader.js
 
             substituteInPlace $out/share/jellyfin-web/index.html \
-              --replace-fail '</head>' '<link rel="stylesheet" href="ui/abyss.css"></head>' \
               --replace-fail '</body>' '<script src="ui/spotlight-loader.js" data-abyss-spotlight></script></body>'
           '';
       });
